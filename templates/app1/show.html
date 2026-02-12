@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<title>Show Students</title>
+{% endblock %}
+
+{% block content %}
+
+<table border="1" cellpadding="10" cellspacing="0">
+    <thead>
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Age</th>
+            <th>Email</th>
+            <th>Photo</th>
+            <th>Receipt</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for stu in form %}
+        <tr>
+            <td>{{ stu.first_name }}</td>
+            <td>{{ stu.last_name }}</td>
+            <td>{{ stu.age }}</td>
+            <td>{{ stu.email }}</td>
+            <td><img src="{{ stu.photo.url }}" width="80" height="80"></td>
+            <td><a href="{{ stu.receipt.url }}" target="_blank">View File</a></td>
+            <td>
+                <a href="{% url 'update_student_url' stu.id %}">Update</a> |
+                <a href="{% url 'delete_url' stu.id %}">Delete </a> |
+                <a href="{% url 'login_v_url'  %}">logout</a>
+                <a href="#">ViewInfo </a>
+            </td>
+        </tr>
+        
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
